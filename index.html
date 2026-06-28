@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-powered Skill Intelligence Dashboard — analyze workforce skills, identify gaps, and generate strategic recommendations.">
+  <title>SkillScope AI — Skill Intelligence Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="app-header">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <div class="app-logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#7c4dff"/>
+            </linearGradient>
+          </defs>
+          <!-- Brain silhouette -->
+          <path d="M16 4C10 4 6 8.5 6 13c0 2.5 1 4.5 2.5 6C10 20.5 10 22 10 24h4v-6l-2-2c-1.2-1.2-2-2.8-2-4.5C10 8.5 12.5 6 16 6s6 2.5 6 5.5c0 1.7-.8 3.3-2 4.5l-2 2v6h4c0-2 0-3.5 1.5-5C25 17.5 26 15.5 26 13c0-4.5-4-9-10-9z" fill="url(#logo-grad)" opacity="0.9"/>
+          <!-- Mini chart bars -->
+          <rect x="11" y="25" width="3" height="4" rx="0.5" fill="#00d4ff"/>
+          <rect x="15" y="23" width="3" height="6" rx="0.5" fill="#7c4dff"/>
+          <rect x="19" y="26" width="3" height="3" rx="0.5" fill="#00d4ff" opacity="0.7"/>
+          <!-- Neural dots -->
+          <circle cx="13" cy="12" r="1.2" fill="#fff" opacity="0.9"/>
+          <circle cx="19" cy="12" r="1.2" fill="#fff" opacity="0.9"/>
+          <circle cx="16" cy="15" r="1" fill="#fff" opacity="0.7"/>
+          <line x1="13" y1="12" x2="16" y2="15" stroke="#fff" stroke-width="0.5" opacity="0.5"/>
+          <line x1="19" y1="12" x2="16" y2="15" stroke="#fff" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+        <span class="logo-text gradient-text">SkillScope AI</span>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav-links">
+        <button id="nav-upload" class="nav-btn active" data-screen="upload">
+          <!-- Upload icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>Upload</span>
+        </button>
+        <button id="nav-dashboard" class="nav-btn" data-screen="dashboard" disabled>
+          <!-- Dashboard grid icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button id="nav-ai-report" class="nav-btn" data-screen="ai" disabled>
+          <!-- Sparkle / AI icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>
+          </svg>
+          <span>AI Report</span>
+        </button>
+      </nav>
+
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" class="btn-icon" title="Toggle theme">
+        <!-- Sun icon (shown in dark mode, click to go light) -->
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <!-- Moon icon (shown in light mode, click to go dark) -->
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
+
+    <!-- ===== UPLOAD SCREEN ===== -->
+    <section id="upload-screen" class="screen active">
+      <div class="upload-hero">
+        <h1 class="hero-title gradient-text">Skill Intelligence Dashboard</h1>
+        <p class="hero-subtitle">Upload your Excel skill taxonomy file to unlock AI-powered workforce analytics</p>
+      </div>
+
+      <div id="drop-zone" class="drop-zone">
+        <!-- Large upload cloud icon -->
+        <svg class="drop-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 16l-4-4-4 4"/>
+          <path d="M12 12v9"/>
+          <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+          <path d="M16 16l-4-4-4 4"/>
+        </svg>
+        <p class="drop-text">Drag &amp; drop your Excel file here</p>
+        <p class="drop-subtext">or click to browse • Supports .xlsx, .xls</p>
+        <input type="file" id="file-input" accept=".xlsx,.xls" hidden>
+      </div>
+
+      <div id="file-info" class="file-info hidden">
+        <!-- File icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <span id="file-name"></span>
+        <button id="file-remove" class="btn-icon" title="Remove file">
+          <!-- X / Close icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <button id="load-demo-btn" class="demo-btn">Or try with demo data</button>
+    </section>
+
+    <!-- ===== DASHBOARD SCREEN ===== -->
+    <section id="dashboard-screen" class="screen">
+
+      <!-- KPIs -->
+      <div class="section-header">
+        <h2>Key Metrics</h2>
+      </div>
+      <div id="kpi-grid" class="kpi-grid">
+        <!-- KPI cards injected by JS via kpi-manager.js -->
+      </div>
+
+      <!-- Charts -->
+      <div class="section-header">
+        <h2>Skill Analytics</h2>
+      </div>
+      <div id="charts-grid" class="charts-grid">
+
+        <!-- Bar Chart -->
+        <div class="chart-card" id="chart-bar-card">
+          <div class="chart-title">
+            <!-- Bar chart icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            Skills by Category
+          </div>
+          <canvas id="chart-bar"></canvas>
+        </div>
+
+        <!-- Pie Chart -->
+        <div class="chart-card" id="chart-pie-card">
+          <div class="chart-title">
+            <!-- Pie chart icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+              <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+            </svg>
+            Technical vs Business
+          </div>
+          <canvas id="chart-pie"></canvas>
+        </div>
+
+        <!-- Treemap (D3) -->
+        <div class="chart-card" id="chart-treemap-card">
+          <div class="chart-title">
+            <!-- Grid / Treemap icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+            Skill Distribution
+          </div>
+          <div id="chart-treemap" class="chart-container"></div>
+        </div>
+
+        <!-- Heatmap (D3) -->
+        <div class="chart-card full-width" id="chart-heatmap-card">
+          <div class="chart-title">
+            <!-- Heatmap / Fire icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c-4-3-8-6.58-8-11.5A8.5 8.5 0 0 1 12 2a8.5 8.5 0 0 1 8 8.5c0 4.92-4 8.5-8 11.5z"/>
+              <path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+            </svg>
+            Skill Heatmap
+          </div>
+          <div id="chart-heatmap" class="chart-container"></div>
+        </div>
+
+        <!-- Radar Chart (hidden by default) -->
+        <div class="chart-card" id="chart-radar-card" style="display:none;">
+          <div class="chart-title">
+            <!-- Radar icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+              <line x1="12" y1="2" x2="12" y2="6"/>
+              <line x1="12" y1="18" x2="12" y2="22"/>
+              <line x1="2" y1="12" x2="6" y2="12"/>
+              <line x1="18" y1="12" x2="22" y2="12"/>
+            </svg>
+            Department Comparison
+          </div>
+          <canvas id="chart-radar"></canvas>
+        </div>
+      </div>
+
+      <!-- AI Section -->
+      <div class="section-header">
+        <h2>AI-Powered Analysis</h2>
+      </div>
+      <section id="ai-section">
+        <div class="ai-header">
+          <p class="ai-description">Generate a comprehensive workforce skill analysis powered by Google Gemini AI.</p>
+          <button id="ai-generate-btn" class="ai-generate-btn">
+            <!-- Sparkle icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>
+            </svg>
+            Generate AI Report
+          </button>
+        </div>
+
+        <div id="ai-loading" class="ai-loading hidden">
+          <div class="skeleton"></div>
+          <div class="skeleton" style="width:80%"></div>
+          <div class="skeleton" style="width:60%"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton" style="width:90%"></div>
+          <div class="skeleton" style="width:70%"></div>
+        </div>
+
+        <div id="ai-report" class="ai-report hidden">
+          <!-- AI-generated markdown report rendered here by JS -->
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- ========== API KEY MODAL ========== -->
+  <div id="api-key-modal" class="modal-overlay hidden">
+    <div class="modal-content animate-scale-in">
+      <h3 class="modal-title gradient-text">Enter Gemini API Key</h3>
+      <p class="modal-description">Your API key is used only for this session and never stored permanently.</p>
+      <input type="password" id="api-key-input" class="modal-input" placeholder="AIza...">
+      <div class="modal-actions">
+        <button id="api-key-cancel" class="btn-secondary">Cancel</button>
+        <button id="api-key-submit" class="btn-primary">Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST CONTAINER ========== -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ========== CDN SCRIPTS ========== -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- ========== APP SCRIPTS (order matters) ========== -->
+  <script src="js/excel-parser.js"></script>
+  <script src="js/kpi-manager.js"></script>
+  <script src="js/chart-manager.js"></script>
+  <script src="js/ai-analysis.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
